@@ -1,0 +1,195 @@
+:root {
+  --ink: #222;
+  --muted: #5f5f5f;
+  --line: #d4d4d4;
+  --band: #f6f6f6;
+  font-family: "Raleway Variable", system-ui, sans-serif;
+  font-variant-numeric: lining-nums;
+  color: var(--ink);
+  line-height: 1.6;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+
+header {
+  background: var(--band);
+  text-align: center;
+  padding: 3.5rem 1.25rem 2.5rem;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2rem, 7vw, 3.5rem);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.email {
+  margin: 0.25rem 0 2rem;
+  font-size: 0.85rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.email a {
+  text-decoration: none;
+}
+
+.role {
+  margin: 0 0 1.5rem;
+  font-size: 1.1rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.print {
+  font: inherit;
+  font-size: 0.85rem;
+  padding: 0.5rem 1.25rem;
+  background: none;
+  border: 1px solid var(--ink);
+  cursor: pointer;
+}
+
+.print:hover {
+  background: var(--ink);
+  color: #fff;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  grid-template-areas: "aside main";
+  max-width: 68rem;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 4rem;
+}
+
+aside {
+  grid-area: aside;
+  padding-right: 2rem;
+  border-right: 1px solid var(--line);
+}
+
+main {
+  grid-area: main;
+  padding-left: 2rem;
+}
+
+h2 {
+  font-size: 1.1rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  margin: 0 0 1rem;
+}
+
+section + section {
+  margin-top: 2.5rem;
+}
+
+article + article {
+  margin-top: 2rem;
+}
+
+h3 {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+p {
+  margin: 0.35rem 0;
+}
+
+.meta {
+  font-size: 0.9rem;
+  font-style: italic;
+  color: var(--muted);
+}
+
+ul {
+  margin: 0.5rem 0;
+  padding-left: 1.2rem;
+}
+
+ul.plain {
+  list-style: none;
+  padding: 0;
+}
+
+ul.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  list-style: none;
+  padding: 0;
+  margin-bottom: 1rem;
+}
+
+.tags li {
+  border: 1px solid var(--line);
+  padding: 0.1rem 0.6rem;
+  font-size: 0.8rem;
+}
+
+@media screen and (max-width: 46rem) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "main" "aside";
+    gap: 2.5rem;
+  }
+
+  aside {
+    padding: 2rem 0 0;
+    border-right: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  main {
+    padding: 0;
+  }
+}
+
+@media print {
+  @page {
+    margin: 12mm;
+  }
+
+  :root {
+    font-size: 11px;
+    line-height: 1.45;
+  }
+
+  .print {
+    display: none;
+  }
+
+  header {
+    background: none;
+    padding: 0 0 1rem;
+  }
+
+  .columns {
+    padding: 0;
+  }
+
+  article {
+    break-inside: avoid;
+  }
+}
