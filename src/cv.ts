@@ -56,7 +56,7 @@ export const cv: Cv = {
       title: "Software Engineer / Design Engineer",
       company: "Ripple Ltd.",
       location: "Dunedin, NZ",
-      period: "October 2024 – December 2026",
+      period: "October 2024 – November 2026",
       summary: "UI/UX-focused front-end engineer bridging design and web application development.",
       highlights: [
         "Led front-end development and UI implementation across core SaaS features using Vue 3, TypeScript, HTML, SCSS and Firebase.",
